@@ -122,7 +122,7 @@ SQL techniques used: CTEs (including chained CTEs), window functions (`RANK`, `R
 
 ## How to run it
 
-Requires MySQL 8 (MariaDB 10.6+ also works). The scripts were tested end to end on MariaDB 10.11 with strict SQL mode and ONLY_FULL_GROUP_BY on. Run from the repository root:
+Requires MySQL 8 (MariaDB 10.6+ also works). The scripts were tested end to end on MySQL 8.0.46 (MySQL Workbench) and MariaDB 10.11, with strict SQL mode and ONLY_FULL_GROUP_BY on. Run from the repository root:
 
 ```bash
 mysql -u root -p < sql/00_setup.sql
@@ -140,6 +140,8 @@ MYSQL_USER=root MYSQL_PASSWORD=yourpassword python python/make_charts.py
 ```
 
 If `LOAD DATA LOCAL INFILE` is refused, run `SET GLOBAL local_infile = 1;` as an admin first.
+
+**Running in MySQL Workbench:** edit the connection, open the Advanced tab and add `OPT_LOCAL_INFILE=1` to the Others box, then run `SET GLOBAL local_infile = 1;` once. Workbench resolves relative paths from its own folder, so in `01_load_raw.sql` replace `'data/raw/` with the full path to the repository, using forward slashes (for example `'C:/Users/you/f1-performance-analysis-mysql/data/raw/`). Run the scripts in order with Execute All (Ctrl+Shift+Enter).
 
 ## Repository layout
 

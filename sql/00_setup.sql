@@ -129,7 +129,7 @@ CREATE TABLE raw_results (
     time                     VARCHAR(255),
     milliseconds             VARCHAR(255),
     fastestLap               VARCHAR(255),
-    rank                     VARCHAR(255),
+    `rank`                   VARCHAR(255),
     fastestLapTime           VARCHAR(255),
     fastestLapSpeed          VARCHAR(255),
     statusId                 VARCHAR(255)
@@ -153,7 +153,7 @@ CREATE TABLE raw_sprint_results (
     fastestLap               VARCHAR(255),
     fastestLapTime           VARCHAR(255),
     statusId                 VARCHAR(255),
-    rank                     VARCHAR(255)
+    `rank`                   VARCHAR(255)
 );
 
 DROP TABLE IF EXISTS raw_status;
