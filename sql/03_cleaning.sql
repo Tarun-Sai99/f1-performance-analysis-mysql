@@ -20,6 +20,7 @@
 
 USE f1;
 SET FOREIGN_KEY_CHECKS = 0;
+SET SQL_SAFE_UPDATES = 0;   -- MySQL Workbench enables safe updates by default; the C12 UPDATE needs it off
 
 -- ---------------------------------------------------------------------
 -- circuits
@@ -165,7 +166,7 @@ SELECT CAST(ra.raceId AS UNSIGNED),
        CAST(ra.circuitId AS UNSIGNED),
        TRIM(ra.name),
        STR_TO_DATE(ra.date, '%Y-%m-%d'),
-       CAST(NULLIF(ra.time, '\\N') AS TIME),
+       CAST(CASE WHEN ra.time = '\\N' THEN NULL ELSE ra.time END AS TIME),  -- not NULLIF: MySQL 8 casts NULLIF(...) AS TIME as a number ('06:00:00' -> 00:00:06)
        ra.sprint_date <> '\\N',
        TRIM(ra.name) = 'Indianapolis 500',
        EXISTS (SELECT 1 FROM raw_results r WHERE r.raceId = ra.raceId)

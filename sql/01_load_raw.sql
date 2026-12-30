@@ -88,7 +88,7 @@ CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES
-(resultId, raceId, driverId, constructorId, number, grid, position, positionText, positionOrder, points, laps, time, milliseconds, fastestLap, rank, fastestLapTime, fastestLapSpeed, statusId);
+(resultId, raceId, driverId, constructorId, number, grid, position, positionText, positionOrder, points, laps, time, milliseconds, fastestLap, `rank`, fastestLapTime, fastestLapSpeed, statusId);
 
 TRUNCATE TABLE raw_sprint_results;
 LOAD DATA LOCAL INFILE 'data/raw/sprint_results.csv'
@@ -97,7 +97,7 @@ CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES
-(resultId, raceId, driverId, constructorId, number, grid, position, positionText, positionOrder, points, laps, time, milliseconds, fastestLap, fastestLapTime, statusId, rank);
+(resultId, raceId, driverId, constructorId, number, grid, position, positionText, positionOrder, points, laps, time, milliseconds, fastestLap, fastestLapTime, statusId, `rank`);
 
 TRUNCATE TABLE raw_status;
 LOAD DATA LOCAL INFILE 'data/raw/status.csv'
